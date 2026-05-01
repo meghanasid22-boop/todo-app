@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ My Todo List</h1>
+            <p class="subtitle">Stay organized and productive</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Total</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Completed</span>
+                <span class="stat-value completed-color" id="completedCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Remaining</span>
+                <span class="stat-value pending-color" id="pendingCount">0</span>
+            </div>
+        </div>
+
+        <div class="points-section">
+            <div class="points-header">
+                <div class="level-badge">
+                    <div class="level-number" id="levelDisplay">1</div>
+                    <span class="level-text">LEVEL</span>
+                </div>
+                <div class="points-display">
+                    <p class="points-label">Total Points</p>
+                    <p class="points-value" id="totalPoints">0</p>
+                </div>
+                <div class="streak-badge">
+                    <div class="streak-number" id="streakDisplay">0</div>
+                    <span class="streak-text">🔥 STREAK</span>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p class="progress-text" id="progressText">0 / 100 points to Level 2</p>
+        </div>
+
+        <div class="achievements-section">
+            <h3>🏆 Achievements</h3>
+            <div class="achievements-grid" id="achievementsGrid"></div>
+        </div>
+
+        <div class="insights-section">
+            <h3>📊 Your Insights</h3>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <span class="insight-icon">📈</span>
+                    <div class="insight-content">
+                        <p class="insight-label">Completion Rate</p>
+                        <p class="insight-value" id="completionRate">0%</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <span class="insight-icon">⏱️</span>
+                    <div class="insight-content">
+                        <p class="insight-label">Most Active</p>
+                        <p class="insight-value" id="mostActiveCategory">N/A</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <span class="insight-icon">💪</span>
+                    <div class="insight-content">
+                        <p class="insight-label">This Week</p>
+                        <p class="insight-value" id="weeklyCompletions">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="What needs to be done today?" class="task-input">
+                
+                <select id="prioritySelect" class="priority-select">
+                    <option value="low">Low Priority</option>
+                    <option value="medium" selected>Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+
+                <select id="difficultySelect" class="difficulty-select">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium Difficulty</option>
+                    <option value="hard">Hard</option>
+                </select>
+                
+                <select id="categorySelect" class="category-select">
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="health">Health</option>
+                </select>
+
+                <input type="number" id="estimatedTime" placeholder="Estimated time (minutes)" class="time-input" min="1" max="999">
+                <input type="date" id="taskDate" class="date-input">
+                <input type="time" id="taskTime" class="time-input">
+
+                <button onclick="addTask()" class="btn-add">➕ Add Task</button>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <button onclick="filterTasks('all')" class="filter-btn active" id="filterAll">All</button>
+            <button onclick="filterTasks('pending')" class="filter-btn" id="filterPending">Pending</button>
+            <button onclick="filterTasks('completed')" class="filter-btn" id="filterCompleted">Completed</button>
+        </div>
+
+        <ul id="taskList" class="task-list"></ul>
+
+        <div id="emptyState" class="empty-state">
+            <p>🎉 No tasks! You're all caught up!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
